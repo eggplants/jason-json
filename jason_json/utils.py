@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, cast
 
 import bs4
@@ -93,7 +93,7 @@ def _parse_shop_link(shop_link_a: bs4.Tag | None) -> str | None:
 
 def _parse_business_time(business_time: str) -> BusinessTime | None:
     def _parse_time(time: str) -> datetime:
-        return datetime.strptime(time, "%H:%M").replace(tzinfo=timezone.utc)
+        return datetime.strptime(time, "%H:%M").replace(tzinfo=UTC)
 
     m = re.match(r"(\d+:\d+)～(\d+:\d+)", business_time)
     if m is None:
