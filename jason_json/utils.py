@@ -95,7 +95,8 @@ def _parse_business_time(business_time: str) -> BusinessTime | None:
     def _parse_time(time: str) -> datetime:
         return datetime.strptime(time, "%H:%M").replace(tzinfo=UTC)
 
-    m = re.match(r"(\d+:\d+)～(\d+:\d+)", business_time)
+    # The site sometimes writes the colon in full width (e.g. "9：00～20：00").
+    m = re.match(r"(\d+:\d+)～(\d+:\d+)", business_time.replace("：", ":"))
     if m is None:
         return None
 

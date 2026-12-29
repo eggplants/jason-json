@@ -6,6 +6,18 @@ import pytest
 
 from jason_json import __version__
 from jason_json.cli import main
+from jason_json.utils import _parse_business_time
+
+
+@pytest.mark.parametrize("colon", [":", "："])
+def test_parse_business_time(colon: str) -> None:
+    """Test parsing business time written with a half-width or full-width colon."""
+    assert _parse_business_time(f"9{colon}00～20{colon}00") == {
+        "begin_sec": 32400,
+        "end_sec": 72000,
+        "duration_sec": 39600,
+        "duration_str": "9:00～20:00",
+    }
 
 
 def test_version() -> None:
